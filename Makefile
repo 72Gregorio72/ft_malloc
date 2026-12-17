@@ -9,6 +9,13 @@ SRC = main.c ft_malloc.c
 OBJ_DIR = obj
 OBJ = $(addprefix $(OBJ_DIR)/,$(SRC:.c=.o))
 
+ifdef N_RAW
+	CFLAGS += -DN_RAW=$(N_RAW)
+endif
+ifdef M_RAW
+	CFLAGS += -DM_RAW=$(M_RAW)
+endif
+
 all: $(NAME)
 
 $(NAME): $(OBJ) $(LIBFT)
@@ -19,7 +26,7 @@ $(LIBFT):
 	$(MAKE) -C $(LIBFT_DIR) OBJ_DIR=$(LIBFT_OBJ_DIR)
 	find $(LIBFT_DIR) -type f -name '*.o' -exec mv {} $(LIBFT_OBJ_DIR)/ \;
 
-$(OBJ_DIR)/%.o: %.c
+$(OBJ_DIR)/%.o: %.c includes/ft_malloc.h
 	mkdir -p $(@D)
 	$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
